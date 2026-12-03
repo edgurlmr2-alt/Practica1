@@ -1,0 +1,146 @@
+:root {
+  --rm-rojo: #e0263d;
+  --rm-rojo-brillo: rgba(224, 38, 61, 0.5);
+  --rm-fondo: #0a0a0c;
+  --rm-panel: #16171c;
+  --rm-panel-hover: #1f2026;
+  --rm-texto: #f3f4f6;
+  --rm-corte: 14px;
+  --rm-curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rm-fuente-titulo: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --rm-fuente-texto: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 3rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(224, 38, 61, 0.18), transparent 60%),
+    var(--rm-fondo);
+  color: var(--rm-texto);
+  font-family: var(--rm-fuente-texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1 {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 6px solid var(--rm-rojo);
+  font-family: var(--rm-fuente-titulo);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rm-texto);
+}
+
+ul {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding: 1.1rem 1.5rem 1.1rem 2.5rem;
+  background: var(--rm-panel);
+  font-family: var(--rm-fuente-titulo);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--rm-corte)) 0,
+    100% var(--rm-corte),
+    100% 100%,
+    var(--rm-corte) 100%,
+    0 calc(100% - var(--rm-corte))
+  );
+  transition: transform 0.3s var(--rm-curva), background-color 0.3s, box-shadow 0.3s;
+  animation: entrada 0.6s var(--rm-curva) backwards;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+/* Entrada escalonada al cargar la página */
+li:nth-child(2) { animation-delay: 0.08s; }
+li:nth-child(3) { animation-delay: 0.16s; }
+li:nth-child(4) { animation-delay: 0.24s; }
+li:nth-child(n + 5) { animation-delay: 0.32s; }
+
+/* Rombo rojo como marcador */
+li::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--rm-rojo);
+  transform: translateY(-50%) rotate(45deg);
+  transition: transform 0.3s var(--rm-curva), box-shadow 0.3s;
+}
+
+/* Línea roja que se dibuja al pasar el cursor */
+li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rm-rojo), transparent 85%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--rm-curva);
+}
+
+li:hover {
+  transform: translateX(8px);
+  background: var(--rm-panel-hover);
+  box-shadow: inset 4px 0 0 var(--rm-rojo);
+}
+
+li:hover::before {
+  transform: translateY(-50%) rotate(45deg) scale(1.5);
+  box-shadow: 0 0 12px var(--rm-rojo-brillo);
+}
+
+li:hover::after {
+  transform: scaleX(1);
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  li,
+  li::before,
+  li::after {
+    animation: none;
+    transition: none;
+  }
+}
